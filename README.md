@@ -22,23 +22,21 @@ de info      <pkg>       show metadata for a package
 de update                rebuild the local repo index cache
 ```
 
-## Config (environment variables, all optional)
-
-- `DE_REPO` — path to the package repo (default `/var/lib/de/repo`)
-- `DE_ROOT` — install root, i.e. where packages get extracted (default `/`)
-- `DE_DB` — installed-package database file (default `/var/lib/de/installed.db`)
-
 ## Try it
 
 ```sh
-export DE_REPO=/path/to/some/repo   # a folder of <name>-<version>.tar.gz + .meta
-export DE_ROOT=/tmp/test-root
-export DE_DB=/tmp/test-root/installed.db
+1: git clone https://github.com/undoaundo-ctrl/undos-hat-linux
 
-./pkgmgr/de search mypkg
-./pkgmgr/de install mypkg
-./pkgmgr/de list
-./pkgmgr/de remove mypkg
+2: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME
+
+3: ./de search "the packages you want to installed in flatpak" or just flatpak-org-gimp-gimp
+
+4: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME ./de install flatpak-org-gimp-gimp
+
+5: sudo ~/usr/bin/flatpak-org-gimp-gimp (change the GIMP to your packages name also dont with the version) 
+
+6: it will install! in you system. but you need to be careful ! dont install two time of a packages!
+
 ```
 
 ## Known limitations / next steps
