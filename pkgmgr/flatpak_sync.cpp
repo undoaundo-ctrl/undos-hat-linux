@@ -100,8 +100,9 @@ int main() {
     }
 
     // 4. Fetch real-time available applications indexing grid
+    // REMOVED --apps option for backwards compatibility with older local flatpak versions
     std::cout << "[*] Executing Flathub listing matrix query..." << std::endl;
-    std::string output = execCommand("flatpak remote-ls flathub --apps --columns=application,version,description,name");
+    std::string output = execCommand("flatpak remote-ls flathub --columns=application,version,description,name");
     
     std::vector<DePackage> packages;
     std::stringstream ss(output);
@@ -116,6 +117,14 @@ int main() {
             std::string version = parts[1];
             std::string description = parts[2];
             std::string display_name = (parts.size() > 3) ? parts[3] : app_id;
+
+            // Manual runtime exclusion fallback filtering (since we removed --apps flag)
+            // Flatpak Runtimes typically begin with org.freedesktop.Platform, org.gnome.Platform, etc.
+            if (app_id.find(".Platform") != std::string::npos || 
+                app_id.find(".Sdk") != std::string::npos ||
+                app_id.find("org.freedesktop.openh264") != std::string::npos) {
+                continue;
+            }
 
             // Normalize missing or blank upstream versions to fallback base state
             if (version.empty() || version == "-") {
