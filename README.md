@@ -29,6 +29,8 @@ de update                rebuild the local repo index cache
 
 2: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME
 
+"you need "cd pkgmgr"
+
 3: ./de search "the packages you want to installed in flatpak" or just flatpak-org-gimp-gimp
 
 4: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME ./de install flatpak-org-gimp-gimp
