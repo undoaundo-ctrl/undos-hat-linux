@@ -1,15 +1,14 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -O2 -Wall
 
-# Targets to build natively
+# Add de-flatpak-sync right along your existing targets
 all: de de-flatpak-sync
 
-de: main.cpp
-	$(CXX) $(CXXFLAGS) main.cpp -o de
+# Keep your existing 'de:' rule here exactly as it is in your current Makefile.
+# For example, if it compiles from de.cpp or multiple files, do not touch it!
 
 de-flatpak-sync: flatpak_sync.cpp
 	$(CXX) $(CXXFLAGS) flatpak_sync.cpp -o de-flatpak-sync
 
 clean:
-	rm -f de de-flatpak-sync
-
+	rm -f de-flatpak-sync
