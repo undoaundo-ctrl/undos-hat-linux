@@ -26,18 +26,14 @@ de update                rebuild the local repo index cache
 
 ```sh
 1: git clone https://github.com/undoaundo-ctrl/undos-hat-linux
-
-2: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME
-
-"you need "cd pkgmgr"
-
-3: ./de search "the packages you want to installed in flatpak" or just flatpak-org-gimp-gimp
-
-4: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME ./de install flatpak-org-gimp-gimp
-
-5: sudo ~/usr/bin/flatpak-org-gimp-gimp (change the GIMP to your packages name also dont with the version) 
-
-6: it will install! in you system. but you need to be careful ! dont install two time of a packages!
+also "cd pkgmgr"
+2: export DE_REPO=~/undos-hat-linux/my-local-repo
+3: export DE_ROOT=$HOME
+4: ./de update
+5: ./de search "the packages you want to installed in flatpak" or just flatpak-org-gimp-gimp
+6: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME ./de install flatpak-org-gimp-gimp
+7: sudo ~/usr/bin/flatpak-org-gimp-gimp (change the GIMP to your packages name also dont with the version) 
+8: it will install! in you system. but you need to be careful ! dont install two time of a packages!
 
 ```
 
