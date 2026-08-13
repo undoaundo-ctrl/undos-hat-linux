@@ -12,3 +12,8 @@ de-flatpak-sync: flatpak_sync.cpp
 
 clean:
 	rm -f de-flatpak-sync
+
+all: de de-flatpak-sync de-gentoo-sync-all
+
+de-gentoo-sync-all: gentoo_sync_all.cpp
+	$(CXX) $(CXXFLAGS) gentoo_sync_all.cpp -o de-gentoo-sync-all
