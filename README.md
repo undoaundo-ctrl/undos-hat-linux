@@ -1,4 +1,4 @@
-# de — the Undo's Hat Linux package manager
+# de — the Undo's Hat Linux With Gentoo & Flatpak Package Alternative PAckage Manager 
 
 A small, dependency-free package manager written in C++17. Packages live
 in a repo directory as `<name>-<version>.tar.gz` plus a matching
@@ -27,10 +27,10 @@ de update                rebuild the local repo index cache
 ```sh
 1: git clone https://github.com/undoaundo-ctrl/undos-hat-linux
 also "cd pkgmgr after that run "make""
-2: export DE_REPO=~/undos-hat-linux/my-local-repo
-3: export DE_ROOT=$HOME
+2: run export DE_REPO=~/undos-hat-linux/my-local-repo
+3: sudo ./de-flatpak-sync and sudo ./de-gentoo-sync-all
 4: ./de update
-5: ./de search "the packages you want to installed in flatpak" or just flatpak-org-gimp-gimp
+5: ./de search "the packages you want to installed in flatpak and gentoo portage repo" or just flatpak-org-gimp-gimp
 6: DE_REPO=~/undos-hat-linux/my-local-repo DE_ROOT=$HOME ./de install flatpak-org-gimp-gimp
 7: sudo ~/usr/bin/flatpak-org-gimp-gimp (change the GIMP to your packages name also dont with the version) 
 8: it will install! in you system. but you need to be careful ! dont install two time of a packages!
