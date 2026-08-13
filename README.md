@@ -26,7 +26,7 @@ de update                rebuild the local repo index cache
 
 ```sh
 1: git clone https://github.com/undoaundo-ctrl/undos-hat-linux
-also "cd pkgmgr"
+also "cd pkgmgr after that run "make""
 2: export DE_REPO=~/undos-hat-linux/my-local-repo
 3: export DE_ROOT=$HOME
 4: ./de update
