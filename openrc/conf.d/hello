@@ -1,0 +1,2 @@
+# Configuration for the `hello` OpenRC service (Undo's Hat Linux)
+HELLO_OPTS=""

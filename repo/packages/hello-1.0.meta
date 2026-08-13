@@ -1,0 +1,4 @@
+name: hello
+version: 1.0
+description: Example greeter package
+depends: (none)

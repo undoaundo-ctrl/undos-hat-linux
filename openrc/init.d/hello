@@ -1,0 +1,16 @@
+#!/sbin/openrc-run
+# Example OpenRC service for Undo's Hat Linux
+# Install to /etc/init.d/hello, then:
+#   rc-update add hello default
+#   rc-service hello start
+
+name="hello"
+description="Example greeter service installed via the de package manager"
+command="/usr/bin/hello"
+command_background="false"
+pidfile="/run/hello.pid"
+
+depend() {
+    need net
+    after firewall
+}
