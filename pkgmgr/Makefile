@@ -1,16 +1,15 @@
-CXX      := g++
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra
-TARGET   := de
+CXX = g++
+CXXFLAGS = -std=c++17 -O2 -Wall
 
-.PHONY: all clean install
+# Targets to build natively
+all: de de-flatpak-sync
 
-all: $(TARGET)
+de: main.cpp
+	$(CXX) $(CXXFLAGS) main.cpp -o de
 
-$(TARGET): de.cpp
-	$(CXX) $(CXXFLAGS) -o $(TARGET) de.cpp
-
-install: $(TARGET)
-	install -Dm755 $(TARGET) $(DESTDIR)/usr/bin/$(TARGET)
+de-flatpak-sync: flatpak_sync.cpp
+	$(CXX) $(CXXFLAGS) flatpak_sync.cpp -o de-flatpak-sync
 
 clean:
-	rm -f $(TARGET)
+	rm -f de de-flatpak-sync
+
